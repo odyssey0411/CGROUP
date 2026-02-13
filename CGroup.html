@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Security License Portal</title>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        /* ========== LOADING SCREEN ========== */
+        #loadingScreen {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            z-index: 1000;
+            transition: opacity 1s ease;
+        }
+
+        #loadingScreen img {
+            display: block;
+        }
+
+        .loader {
+            border: 6px solid rgba(255,255,255,0.2);
+            border-top: 6px solid #00c6ff;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        #mainContent {
+            display: none;
+            height: 100vh;
+            background: linear-gradient(to right, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: white;
+            color: black;
+            padding: 30px;
+            border-radius: 15px;
+            width: 420px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .card img.logo {
+            width: 100px;
+            height: auto;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        input, textarea, button {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        textarea {
+            resize: vertical;
+        }
+
+        button {
+            background: #1e3c72;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #16335c;
+        }
+
+        small {
+            color: #555;
+            display: block;
+            margin-top: -6px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+    <!-- LOGO CENTERED -->
+    <img src="https://imgur.com/WRNDnzR.jpeg" alt="Logo" style="width:120px; height:auto; margin-bottom:20px;">
+    <h2>Security License Portal</h2>
+    <div class="loader"></div>
+    <div>Loading system...</div>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+    <div class="card">
+        <!-- LOGO -->
+        <img class="logo" src="https://imgur.com/WRNDnzR.jpeg" alt="Logo">
+
+        <h1>Upload Security License</h1>
+
+        <form id="licenseForm">
+            <input type="text" id="lastName" placeholder="Last Name" required
+                   oninput="this.value = this.value.toUpperCase()">
+
+            <input type="text" id="firstName" placeholder="First Name" required
+                   oninput="this.value = this.value.toUpperCase()">
+
+            <input type="text" id="middleName" placeholder="Middle Name" required
+                   oninput="this.value = this.value.toUpperCase()">
+
+            <input type="text" id="area" placeholder="Area" required
+                   oninput="this.value = this.value.toUpperCase()">
+
+            <input type="email" id="email" placeholder="Your Email" required>
+
+            <input type="text" id="licenseNumber" placeholder="License Number" required>
+
+            <textarea id="notes" placeholder="Additional Notes"></textarea>
+
+            <small>Attach your license through email</small>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    /* Loading animation */
+    window.addEventListener("load", function () {
+        setTimeout(function () {
+            document.getElementById("loadingScreen").style.opacity = "0";
+            setTimeout(function () {
+                document.getElementById("loadingScreen").style.display = "none";
+                document.getElementById("mainContent").style.display = "flex";
+                document.body.style.overflow = "auto";
+            }, 1000);
+        }, 2000);
+    });
+
+    /* Gmail Compose Redirect */
+    document.getElementById("licenseForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        const lastName = document.getElementById("lastName").value;
+        const firstName = document.getElementById("firstName").value;
+        const middleName = document.getElementById("middleName").value;
+        const area = document.getElementById("area").value;
+        const email = document.getElementById("email").value;
+        const licenseNumber = document.getElementById("licenseNumber").value;
+        const notes = document.getElementById("notes").value;
+
+        const subject = encodeURIComponent("Security License Submission");
+
+        const body = encodeURIComponent(
+            "SECURITY LICENSE SUBMISSION\n\n" +
+            "Last Name: " + lastName + "\n" +
+            "First Name: " + firstName + "\n" +
+            "Middle Name: " + middleName + "\n" +
+            "Area: " + area + "\n" +
+            "Email: " + email + "\n" +
+            "License Number: " + licenseNumber + "\n\n" +
+            "Notes:\n" + notes + "\n\n" +
+            "Reminder: Attach your license through email."
+        );
+
+        const gmailURL =
+            `https://mail.google.com/mail/?view=cm&fs=1&to=markjasonsarte04@gmail.com&su=${subject}&body=${body}`;
+
+        window.open(gmailURL, "_blank");
+    });
+</script>
+
+</body>
+</html>
